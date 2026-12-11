@@ -47,7 +47,7 @@ body.open #bg{transform:scale(1.0825);filter:blur(.2rem)}
 #header{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%;transition:transform .325s var(--ease),filter .325s var(--ease),opacity .325s var(--ease)}
 .logo{width:7.5rem;height:7.5rem;border:1px solid var(--line);border-radius:50%;padding:5px;transition:opacity .325s var(--ease),transform .325s var(--ease)}
 .logo .pic{width:100%;height:100%;border-radius:50%;background:#16171b center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:300;letter-spacing:.1em;color:rgba(255,255,255,.85)}
-.content{border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-height:40rem;overflow:hidden;padding:0 2rem;transition:max-height .75s var(--ease),padding .75s var(--ease)}
+.content{border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-height:40rem;overflow:hidden;padding:0 5rem;max-width:100%;transition:max-height .75s var(--ease),padding .75s var(--ease)}
 .content .inner{padding:3rem 0;transition:opacity .325s var(--ease),transform .325s var(--ease),filter .325s var(--ease)}
 .connector{width:1px;height:3.25rem;background:var(--line);transition:height .325s var(--ease)}
 h1{margin:0;font-weight:600;font-size:3rem;line-height:1.2;letter-spacing:.6rem;text-transform:uppercase;padding-left:.6rem}
@@ -458,7 +458,7 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
       for (let j = i+1; j < dots.length; j++) {
         const a = dots[i], b = dots[j], dist = Math.hypot(a.x-b.x, a.y-b.y);
         if (dist < link) {
-          ctx.strokeStyle = `rgba(255,255,255,${(1 - dist/link)*.2})`;
+          ctx.strokeStyle = `rgba(255,255,255,${(1 - dist/link)*.25})`;
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
         }
