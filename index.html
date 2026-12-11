@@ -1,10 +1,25 @@
 <!DOCTYPE html>
+<!--
+  =======================================================================
+  HOW TO EDIT THIS SITE
+  -----------------------------------------------------------------------
+  - Each tab is a block that starts with a banner comment like
+    "ABOUT TAB" or "TEACHING TAB". Search for the tab's name to jump there.
+  - Change the words between tags, e.g. <p>your text</p>, <h3>title</h3>.
+  - To add an entry, copy a whole <div class="item"> ... </div> block
+    and paste it right below, then change its text.
+  - Photos: search for "EDIT YOUR PHOTOS" near the bottom of this file.
+  - Colors and fonts live in the <style> section just below; you won't
+    need to touch them for normal updates.
+  - After you commit on GitHub, the live site updates in about a minute.
+  =======================================================================
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>George Basta</title>
-<meta name="claude:search" content="A personal website for a statistics PhD student, in a dark one-screen style with a centered name, a row of tabs and panels that fade in over a blurred, particle-filled background. Sections cover about, research, projects, personal interests with a photo gallery, and contact. It resembles a portfolio or academic home page.">
+<meta name="claude:search" content="A personal website for a statistics PhD student, in a dark one-screen style with a centered name, a row of tabs and panels that fade in over a blurred, particle-filled background. Sections cover about, research, teaching, projects, personal interests with a photo gallery, and contact. It resembles a portfolio or academic home page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -101,6 +116,9 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 <body class="preload">
 <div id="bg"><canvas id="particles"></canvas></div>
 
+<!-- =====================================================================
+     FRONT PAGE: your name, title and the line under it
+     ===================================================================== -->
 <div id="wrap">
   <header id="header">
     <div class="content">
@@ -111,10 +129,18 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
       </div>
     </div>
     <div class="connector"></div>
+
+    <!-- =================================================================
+         TABS on the front page.
+         To add a tab: copy one <li> line, change the #name and the label,
+         then add a matching <article id="name"> section further down
+         and add the name to the TAB_IDS list in the script at the bottom.
+         ================================================================= -->
     <nav>
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
+        <li><a href="#teaching">Teaching</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#interests">Interests</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -126,39 +152,165 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 
 <div id="main">
 
+  <!-- ===================================================================
+       ABOUT TAB
+       ===================================================================
+       Each <p>...</p> is one paragraph. Edit the words between the tags.
+       Each "item" block is one entry: a small gold label (meta),
+       a title (h3) and a line of detail (p).
+       Text in <span class="todo">...</span> shows in gold italics as a
+       reminder; delete the whole span once you've filled it in.
+       =================================================================== -->
   <article id="about">
     <h2>About</h2>
     <div class="banner" data-img="aboutPhoto">Photo of you</div>
     <p>I'm finishing my MS and starting my PhD in Statistics at Rutgers University. I also TA graduate and undergraduate statistics courses.</p>
     <p>My background is in mathematical statistics and linear algebra. I graduated with highest honors and hold a 4.0 in my graduate program. Most of my code is in Python.</p>
-    <div class="item"><p class="meta">Education</p><h3>Rutgers University</h3><p>MS and PhD in Statistics (in progress)<br><span class="todo">Add your bachelor's school and year</span></p></div>
-    <div class="item"><p class="meta">Teaching</p><h3>Teaching assistant</h3><p>Stat 211 and Stat 285, Fall 2026.</p></div>
+
+    <!-- one entry: copy from here ... -->
+    <div class="item">
+      <p class="meta">Education</p>
+      <h3>Rutgers University</h3>
+      <p>MS and PhD in Statistics (in progress)<br><span class="todo">Add your bachelor's school and year</span></p>
+    </div>
+    <!-- ... to here -->
+
+    <!-- Resume button: put the link to your CV PDF between the quotes in href="" -->
     <div class="btns"><a class="btn" href="#">Resume</a></div>
     <p style="margin-top:.75rem;font-size:.85rem" class="todo">Add the link to your CV PDF.</p>
   </article>
 
+  <!-- ===================================================================
+       RESEARCH TAB
+       ===================================================================
+       One "item" block per paper or topic.
+       meta = status (In progress, Submitted, Published ...)
+       h3   = title
+       p    = one or two sentences
+       tag  = small rounded labels; add or remove <span class="tag">...</span>
+       =================================================================== -->
   <article id="research">
     <h2>Research</h2>
     <p>Privacy-preserving statistics, fairness in federated learning, and Bayesian inference. <span class="todo">Update each status to match where the paper stands.</span></p>
-    <div class="item"><p class="meta">In progress</p><h3>Exact Bayesian inference for the Permutation Swapping Algorithm</h3><p>Exact Bayesian inference for data released through the Permutation Swapping Algorithm, a disclosure-control method.</p><span class="tag">Privacy</span><span class="tag">Bayesian</span></div>
-    <div class="item"><p class="meta">In progress</p><h3>Fair Global Federated Learning</h3><p>Global group fairness in federated learning using Wasserstein and KL divergence.</p><span class="tag">Federated learning</span><span class="tag">Fairness</span></div>
-    <div class="item"><p class="meta">Interest</p><h3>Adaptive experiments</h3><p>Design and analysis of experiments that change as data comes in.</p><span class="tag">Experimental design</span></div>
+
+    <div class="item">
+      <p class="meta">In progress</p>
+      <h3>Exact Bayesian inference for the Permutation Swapping Algorithm</h3>
+      <p>Exact Bayesian inference for data released through the Permutation Swapping Algorithm, a disclosure-control method.</p>
+      <span class="tag">Privacy</span><span class="tag">Bayesian</span>
+    </div>
+
+    <div class="item">
+      <p class="meta">In progress</p>
+      <h3>Fair Global Federated Learning</h3>
+      <p>Global group fairness in federated learning using Wasserstein and KL divergence.</p>
+      <span class="tag">Federated learning</span><span class="tag">Fairness</span>
+    </div>
+
+    <div class="item">
+      <p class="meta">Interest</p>
+      <h3>Adaptive experiments</h3>
+      <p>Design and analysis of experiments that change as data comes in.</p>
+      <span class="tag">Experimental design</span>
+    </div>
   </article>
 
+  <!-- ===================================================================
+       TEACHING TAB
+       ===================================================================
+       One "item" block per course or role.
+       meta = level and when
+       h3   = course number and name, or the role
+       p    = where and who you worked with
+       Newest first is the usual order.
+       =================================================================== -->
+  <article id="teaching">
+    <h2>Teaching</h2>
+    <p>Teaching assistant for graduate and undergraduate statistics courses in the Department of Statistics at Rutgers University.</p>
+
+    <div class="item">
+      <p class="meta">Undergraduate · Fall 2026</p>
+      <h3>Stat 211: Statistical Methods I</h3>
+      <p>Teaching assistant, Rutgers University.</p>
+    </div>
+
+    <div class="item">
+      <p class="meta">Undergraduate · Fall 2026</p>
+      <h3>Stat 285: Introductory Statistics for Business</h3>
+      <p>Teaching assistant, Rutgers University.</p>
+    </div>
+
+    <div class="item">
+      <p class="meta">Graduate · <span class="todo">add term</span></p>
+      <h3>Stat 565: Bayesian Analysis</h3>
+      <p>Teaching assistant to Professor Ruobin Gong, Rutgers University.</p>
+    </div>
+
+    <div class="item">
+      <p class="meta">Undergraduate · <span class="todo">add term</span></p>
+      <h3>Stat 467: Applied Multivariate Analysis</h3>
+      <p>Teaching assistant, Rutgers University.</p>
+    </div>
+
+    <!-- Earlier tutoring and coaching roles -->
+    <div class="item">
+      <p class="meta">2023</p>
+      <h3>Academic tutor, Rutgers Athletics</h3>
+      <p>Tutored student-athletes in math and statistics courses.</p>
+    </div>
+
+    <div class="item">
+      <p class="meta">Summer 2022</p>
+      <h3>Math coach, EOF Summer Institute</h3>
+      <p>Coached incoming Educational Opportunity Fund students in math before their first semester at Rutgers.</p>
+    </div>
+  </article>
+
+  <!-- ===================================================================
+       PROJECTS TAB
+       ===================================================================
+       One "item" block per project.
+       Put the GitHub link between the quotes in href="#".
+       =================================================================== -->
   <article id="projects">
     <h2>Projects</h2>
     <p>Things I've built on the side. <span class="todo">Link each title to its GitHub repo.</span></p>
-    <div class="item"><h3><a href="#">Job Application Automater</a></h3><p>An agent that automates filling out and submitting job applications.</p><span class="tag">Python</span><span class="tag">Agents</span></div>
-    <div class="item"><h3><a href="#">J-pop Sentiment Analysis</a></h3><p>A data pipeline and FastAPI app testing whether upbeat Japanese songs have sad lyrics.</p><span class="tag">NLP</span><span class="tag">FastAPI</span></div>
-    <div class="item"><h3>Your next project</h3><p class="todo">Empty spot: add a title, one line and a link.</p></div>
+
+    <div class="item">
+      <h3><a href="#">Job Application Automater</a></h3>
+      <p>An agent that automates filling out and submitting job applications.</p>
+      <span class="tag">Python</span><span class="tag">Agents</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="#">J-pop Sentiment Analysis</a></h3>
+      <p>A data pipeline and FastAPI app testing whether upbeat Japanese songs have sad lyrics.</p>
+      <span class="tag">NLP</span><span class="tag">FastAPI</span>
+    </div>
+
+    <div class="item">
+      <h3>Your next project</h3>
+      <p class="todo">Empty spot: add a title, one line and a link.</p>
+    </div>
   </article>
 
+  <!-- ===================================================================
+       INTERESTS TAB
+       ===================================================================
+       The photo squares here are set in the INTERESTS list in the script
+       at the bottom of this file (search for "EDIT YOUR PHOTOS").
+       =================================================================== -->
   <article id="interests">
     <h2>Interests</h2>
     <p>Origami, music and games. Each square is a spot for a photo.</p>
     <div class="gallery" id="gallery"></div>
   </article>
 
+  <!-- ===================================================================
+       CONTACT TAB
+       ===================================================================
+       Put your GitHub and LinkedIn addresses between the quotes in href="#".
+       =================================================================== -->
   <article id="contact">
     <h2>Contact</h2>
     <p>The best way to reach me is email.</p>
@@ -173,12 +325,26 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 
 </div>
 
+<!-- =====================================================================
+     SCRIPT (effects). You only need to touch the "EDIT YOUR PHOTOS" part
+     near the top. Everything below that runs the animations.
+     ===================================================================== -->
 <script>
 {
-  // ===== Easy-edit spot: put photo file names here (e.g. "images/me.jpg") =====
+  // =====================================================================
+  // EDIT YOUR PHOTOS
+  // 1. Upload the photo to the "images" folder in your GitHub repo.
+  // 2. Put its path between the quotes, for example "images/crane.jpg".
+  // =====================================================================
   const PHOTOS = {
-    aboutPhoto: ""    // wide photo at the top of About
+    aboutPhoto: ""    // wide photo at the top of the About tab
   };
+
+  // Interests gallery: one line per square. Add or delete lines freely.
+  //   img   = photo path ("" shows an empty placeholder)
+  //   label = text shown in the square while there's no photo
+  //   title = caption under the square
+  //   note  = smaller grey line under the caption
   const INTERESTS = [
     {img:"", label:"Origami 1", title:"Origami", note:"Add a caption"},
     {img:"", label:"Origami 2", title:"Origami", note:"Add a caption"},
@@ -187,7 +353,12 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
     {img:"", label:"Photo", title:"Soccer", note:"Following the 2026 World Cup"},
     {img:"", label:"Photo", title:"Board games", note:"Command of Nature, 2v2"}
   ];
-  // ===========================================================================
+
+  // Tabs: every tab's #name must be in this list for it to open.
+  const TAB_IDS = ["about","research","teaching","projects","interests","contact"];
+  // =====================================================================
+  // END OF THE PART TO EDIT. Below this line runs the effects.
+  // =====================================================================
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const body = document.body;
@@ -205,7 +376,7 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 
   // article open / close
   const main = document.getElementById("main");
-  const ids = ["about","research","projects","interests","contact"];
+  const ids = TAB_IDS;
   let current = null, busy = false;
   document.querySelectorAll("article").forEach(a => {
     const b = document.createElement("button");
