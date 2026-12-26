@@ -88,7 +88,8 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 .meta{color:var(--accent)!important;font-size:.72rem;letter-spacing:.18rem;text-transform:uppercase;margin:0 0 .3rem!important}
 .item p{margin-bottom:.75rem}
 .tag{display:inline-block;font-size:.72rem;letter-spacing:.08rem;color:var(--muted);border:1px solid var(--soft);border-radius:99px;padding:.05rem .7rem;margin:0 .4rem .9rem 0}
-.todo{color:var(--accent);font-style:italic}
+.shelf{margin:1.75rem 0 .75rem!important}
+[hidden]{display:none!important}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:1rem}
 .tile{margin:0}
 .ph{aspect-ratio:1/1;border-radius:4px;background:#16171b center/cover no-repeat;border:1px dashed var(--soft);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.72rem;letter-spacing:.12rem;text-transform:uppercase;text-align:center;padding:.5rem;transition:transform .3s var(--ease),border-color .3s}
@@ -111,6 +112,7 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="primel/primel.css">
 </head>
 <body class="preload">
 <div id="bg"><canvas id="particles"></canvas></div>
@@ -157,60 +159,75 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
        Each <p>...</p> is one paragraph. Edit the words between the tags.
        Each "item" block is one entry: a small gold label (meta),
        a title (h3) and a line of detail (p).
-       Text in <span class="todo">...</span> shows in gold italics as a
-       reminder; delete the whole span once you've filled it in.
+       The photo at the top stays hidden until you add one (search for
+       "EDIT YOUR PHOTOS" near the bottom of this file).
        =================================================================== -->
   <article id="about">
     <h2>About</h2>
-    <div class="banner" data-img="aboutPhoto">Photo of you</div>
-    <p>I'm finishing my MS and starting my PhD in Statistics at Rutgers University. I also TA graduate and undergraduate statistics courses.</p>
-    <p>My background is in mathematical statistics and linear algebra. I graduated with highest honors and hold a 4.0 in my graduate program. Most of my code is in Python.</p>
+    <div class="banner" data-img="aboutPhoto"></div>
+    <p>I'm a first year PhD student in Statistics at Rutgers University, and I did my MS coursework here last year. I also TA graduate and undergraduate statistics courses.</p>
+    <p>My background is in mathematical statistics and linear algebra. I graduated with highest honors and had a 4.0 in my MS coursework. Most of my code is in Python.</p>
 
     <!-- one entry: copy from here ... -->
     <div class="item">
       <p class="meta">Education</p>
       <h3>Rutgers University</h3>
-      <p>MS and PhD in Statistics (in progress)<br><span class="todo">Add your bachelor's school and year</span></p>
+      <p>PhD in Statistics, September 2026 to now<br>
+         MS coursework in Statistics, September 2025 to May 2026<br>
+         BA in Mathematics and Statistics, 2020 to 2024</p>
     </div>
     <!-- ... to here -->
 
-    <!-- Resume button: put the link to your CV PDF between the quotes in href="" -->
-    <div class="btns"><a class="btn" href="#">Resume</a></div>
-    <p style="margin-top:.75rem;font-size:.85rem" class="todo">Add the link to your CV PDF.</p>
+    <!-- Resume button: opens the PDF with this name. To update it, upload a new PDF with the same name. -->
+    <div class="btns"><a class="btn" href="George_Basta_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
   </article>
 
   <!-- ===================================================================
        RESEARCH TAB
        ===================================================================
-       One "item" block per paper or topic.
-       meta = status (In progress, Submitted, Published ...)
+       One "item" block per topic or question.
+       meta = small gold label (Right now, Open question, Interest ...)
        h3   = title
-       p    = one or two sentences
+       p    = a few sentences
        tag  = small rounded labels; add or remove <span class="tag">...</span>
        =================================================================== -->
   <article id="research">
     <h2>Research</h2>
-    <p>Privacy-preserving statistics, fairness in federated learning, and Bayesian inference. <span class="todo">Update each status to match where the paper stands.</span></p>
+    <p>My main interest right now is adaptive experiments, and I would like to explore how they connect to differential privacy. I'm also interested in Bayesian inference and fairness in federated learning.</p>
 
     <div class="item">
-      <p class="meta">In progress</p>
+      <p class="meta">Right now</p>
+      <h3>Adaptive experiments</h3>
+      <p>Design and analysis of experiments that change as data comes in. I'm looking at how to pick each run so we can tell which of a few models is closest to the truth.</p>
+      <span class="tag">Experimental design</span>
+    </div>
+
+    <div class="item">
+      <p class="meta">Open question</p>
+      <h3>If all the models are wrong, where do we end up?</h3>
+      <p>An adaptive experiment can help you tell which of a few models is the right one. But what if all of them are wrong? I want to know where the experiment converges to then.</p>
+      <span class="tag">Model discrimination</span><span class="tag">Wrong models</span>
+    </div>
+
+    <div class="item">
+      <p class="meta">Open question</p>
+      <h3>What information do we give up?</h3>
+      <p>In an adaptive experiment, every choice depends on the data so far, so the choices can give away something about it. I want to know how much, and this is where I'd like to bring in differential privacy.</p>
+      <span class="tag">Privacy</span><span class="tag">Experimental design</span>
+    </div>
+
+    <div class="item">
+      <p class="meta">Interest</p>
       <h3>Exact Bayesian inference for the Permutation Swapping Algorithm</h3>
       <p>Exact Bayesian inference for data released through the Permutation Swapping Algorithm, a disclosure-control method.</p>
       <span class="tag">Privacy</span><span class="tag">Bayesian</span>
     </div>
 
     <div class="item">
-      <p class="meta">In progress</p>
+      <p class="meta">Interest</p>
       <h3>Fair Global Federated Learning</h3>
       <p>Global group fairness in federated learning using Wasserstein and KL divergence.</p>
       <span class="tag">Federated learning</span><span class="tag">Fairness</span>
-    </div>
-
-    <div class="item">
-      <p class="meta">Interest</p>
-      <h3>Adaptive experiments</h3>
-      <p>Design and analysis of experiments that change as data comes in.</p>
-      <span class="tag">Experimental design</span>
     </div>
   </article>
 
@@ -230,79 +247,99 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
     <div class="item">
       <p class="meta">Undergraduate · Fall 2026</p>
       <h3>Stat 211: Statistical Methods I</h3>
-      <p>Teaching assistant, Rutgers University.</p>
+      <p>Teaching assistant. I hold office hours, run review sessions and make review problem sets.</p>
     </div>
 
     <div class="item">
       <p class="meta">Undergraduate · Fall 2026</p>
       <h3>Stat 285: Introductory Statistics for Business</h3>
-      <p>Teaching assistant, Rutgers University.</p>
+      <p>Teaching assistant. Office hours, review sessions and review problem sets here too.</p>
     </div>
 
     <div class="item">
-      <p class="meta">Graduate · <span class="todo">add term</span></p>
+      <p class="meta">Graduate · Spring 2026</p>
       <h3>Stat 565: Bayesian Analysis</h3>
-      <p>Teaching assistant to Professor Ruobin Gong, Rutgers University.</p>
+      <p>Teaching assistant to Professor Ruobin Gong. I gave feedback on graduate-level problem sets.</p>
     </div>
 
     <div class="item">
-      <p class="meta">Undergraduate · <span class="todo">add term</span></p>
+      <p class="meta">Undergraduate · Spring 2026</p>
       <h3>Stat 467: Applied Multivariate Analysis</h3>
       <p>Teaching assistant, Rutgers University.</p>
     </div>
 
-    <!-- Earlier tutoring and coaching roles -->
+    <!-- Earlier tutoring and teaching roles -->
     <div class="item">
-      <p class="meta">2023</p>
+      <p class="meta">May 2022 to January 2023</p>
       <h3>Academic tutor, Rutgers Athletics</h3>
-      <p>Tutored student-athletes in math and statistics courses.</p>
+      <p>Tutored student-athletes in statistics, math and economics, and led group study sessions.</p>
     </div>
 
     <div class="item">
       <p class="meta">Summer 2022</p>
-      <h3>Math coach, EOF Summer Institute</h3>
-      <p>Coached incoming Educational Opportunity Fund students in math before their first semester at Rutgers.</p>
+      <h3>Math instructor, EOF Summer Institute</h3>
+      <p>Taught an accelerated pre-calculus program for incoming Educational Opportunity Fund students before their first semester at Rutgers, with one-on-one coaching.</p>
     </div>
   </article>
 
   <!-- ===================================================================
        PROJECTS TAB
        ===================================================================
-       One "item" block per project.
-       Put the GitHub link between the quotes in href="#".
+       One "item" block per project, best one first.
+       The title links to the project's GitHub page: change the address in href="".
+       The Primel game and solver live in the "primel" folder. The page only needs
+       the line <div class="pm" id="primel"></div> to show them.
        =================================================================== -->
   <article id="projects">
     <h2>Projects</h2>
-    <p>Things I've built on the side. <span class="todo">Link each title to its GitHub repo.</span></p>
+    <p>Things I've built on the side.</p>
 
     <div class="item">
-      <h3><a href="#">J-pop Sentiment Analysis</a></h3>
-      <p>A data pipeline and FastAPI app testing whether upbeat Japanese songs have sad lyrics.</p>
-      <span class="tag">NLP</span><span class="tag">FastAPI</span>
-    </div>
+      <h3><a href="https://github.com/Gbasta/Primel-Solver" target="_blank" rel="noopener">Primel Solver</a></h3>
+      <p>Finds the best (and worst) first guess of the Wordle variant Primel and a corresponding best second guess using information theory in Python.</p>
+      <p>This solver uses this <a href="https://github.com/Gbasta/Primel-Solver/blob/master/Primel%20v3.ipynb" target="_blank" rel="noopener">Python code</a> and the data for the <a href="https://github.com/Gbasta/Primel-Solver/blob/master/entropy_list_one.csv" target="_blank" rel="noopener">first guess</a> and <a href="https://github.com/Gbasta/Primel-Solver/blob/master/final_entropies_and_best_guesses.csv" target="_blank" rel="noopener">second guess</a>. There's also the <a href="https://github.com/Gbasta/Primel-Solver/blob/master/best_and_worst_second_guesses.csv" target="_blank" rel="noopener">top 3 and bottom 3 second guesses</a> for every first guess.</p>
 
-    <div class="item">
-      <h3>Your next project</h3>
-      <p class="todo">Empty spot: add a title, one line and a link.</p>
+      <h4>What is Primel?</h4>
+      <p>Primel is one of those Wordle variants, playable at <a href="https://converged.yt/primel/" target="_blank" rel="noopener">converged.yt/primel</a>. The game has a 5 digit prime number in mind daily which you are required to guess, let's call this number X. As you guess prime numbers, the game will give you hints in the form of each digit in your guess turning green, yellow, or grey.</p>
+      <p>For example, if X = 10007 and we guessed 10079, we would get:</p>
+      <div class="pm-demo">
+        <span>X</span>
+        <div class="pm-tiles" role="img" aria-label="10007"><span class="pm-t">1</span><span class="pm-t">0</span><span class="pm-t">0</span><span class="pm-t">0</span><span class="pm-t">7</span></div>
+        <span>Guess</span>
+        <div class="pm-tiles flip" role="img" aria-label="10079: green, green, green, yellow, grey"><span class="pm-t c2" style="--k:2">1</span><span class="pm-t c2" style="--k:4">0</span><span class="pm-t c2" style="--k:6">0</span><span class="pm-t c1" style="--k:8">7</span><span class="pm-t c0" style="--k:10">9</span></div>
+      </div>
+      <ul class="pm-key">
+        <li style="--k:#3d8b5f">Green means you got the same digit in the same spot as the digit in X.</li>
+        <li style="--k:#a97c14">Yellow means that digit is in X, but not in the same spot.</li>
+        <li style="--k:#3a3d45">Grey means that digit is not anywhere in X.</li>
+      </ul>
+
+      <h4>Visualization of Primel Solver</h4>
+      <p>I recently visualized the results of this project and put them here on my website.</p>
+      <p>Information is measured in bits. Every bit splits the primes left in half once, so the more bits you gain, the fewer primes are left. There are 8363 five digit primes, so you need 13.03 bits to know what the answer is (split the data in half 13.03 times), since 8363/2<sup>13.03</sup> leaves 1 left.</p>
+      <div class="pm" id="primel"></div>
     </div>
   </article>
 
   <!-- ===================================================================
        INTERESTS TAB
        ===================================================================
-       The photo squares here are set in the INTERESTS list in the script
-       at the bottom of this file (search for "EDIT YOUR PHOTOS").
+       The first line is the tidbit at the top.
+       The origami photos are set in the ORIGAMI list in the script at the
+       bottom of this file (search for "EDIT YOUR PHOTOS"). A section shows up
+       once it has at least one photo.
        =================================================================== -->
   <article id="interests">
     <h2>Interests</h2>
-    <p>Origami, music and games. Each square is a spot for a photo.</p>
-    <div class="gallery" id="gallery"></div>
+    <p>Origami, music and games.</p>
+    <p>I like Japanese music (Yorushika on repeat), soccer and board games (Command of Nature, 2v2).</p>
+    <div id="origami"></div>
   </article>
 
   <!-- ===================================================================
        CONTACT TAB
        ===================================================================
-       Put your GitHub and LinkedIn addresses between the quotes in href="#".
+       To change where a button goes, change the address in its href="".
        =================================================================== -->
   <article id="contact">
     <h2>Contact</h2>
@@ -310,10 +347,9 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
     <p style="color:#fff;font-size:1.1rem">gnb35@stat.rutgers.edu</p>
     <div class="btns">
       <a class="btn" href="mailto:gnb35@stat.rutgers.edu">Email</a>
-      <a class="btn" href="#">GitHub</a>
-      <a class="btn" href="#">LinkedIn</a>
+      <a class="btn" href="https://github.com/Gbasta" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/george-basta/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <p style="margin-top:.75rem;font-size:.85rem" class="todo">Add your GitHub and LinkedIn links.</p>
   </article>
 
 </div>
@@ -330,22 +366,20 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
   // 2. Put its path between the quotes, for example "images/crane.jpg".
   // =====================================================================
   const PHOTOS = {
-    aboutPhoto: ""    // wide photo at the top of the About tab
+    aboutPhoto: ""    // wide photo at the top of the About tab ("" hides it)
   };
 
-  // Interests gallery: one line per square. Add or delete lines freely.
-  //   img   = photo path ("" shows an empty placeholder)
-  //   label = text shown in the square while there's no photo
-  //   title = caption under the square
-  //   note  = smaller grey line under the caption
-  const INTERESTS = [
-    {img:"", label:"Origami 1", title:"Origami", note:"Add a caption"},
-    {img:"", label:"Origami 2", title:"Origami", note:"Add a caption"},
-    {img:"", label:"Origami 3", title:"Origami", note:"Add a caption"},
-    {img:"", label:"Photo", title:"Japanese music", note:"Yorushika on repeat"},
-    {img:"", label:"Photo", title:"Soccer", note:"Following the 2026 World Cup"},
-    {img:"", label:"Photo", title:"Board games", note:"Command of Nature, 2v2"}
-  ];
+  // Origami photos on the Interests tab, by section. One line per photo:
+  //   {img:"images/lamp1.jpg", title:"Name of the model", note:"smaller grey line"},
+  // A section with no photos stays hidden.
+  const ORIGAMI = {
+    "Lamps": [
+    ],
+    "Action models": [
+    ],
+    "Other models": [
+    ]
+  };
 
   // Tabs: every tab's #name must be in this list for it to open.
   const TAB_IDS = ["about","research","teaching","projects","interests","contact"];
@@ -358,10 +392,12 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 
   document.querySelectorAll("[data-img]").forEach(el => {
     const src = PHOTOS[el.dataset.img];
-    if (src) { el.style.backgroundImage = `url("${src}")`; el.textContent = ""; el.style.border = "0"; }
+    if (src) { el.style.backgroundImage = `url("${src}")`; el.style.border = "0"; } else el.hidden = true;
   });
-  document.getElementById("gallery").innerHTML = INTERESTS.map(t =>
-    `<figure class="tile"><div class="ph${t.img ? " has" : ""}"${t.img ? ` style="background-image:url('${esc(t.img)}')"` : ""}>${t.img ? "" : esc(t.label)}</div><figcaption>${esc(t.title)}<span>${esc(t.note)}</span></figcaption></figure>`
+  document.getElementById("origami").innerHTML = Object.entries(ORIGAMI).filter(([, photos]) => photos.length).map(([name, photos]) =>
+    `<h3 class="shelf">${esc(name)}</h3><div class="gallery">` + photos.map(t =>
+      `<figure class="tile"><div class="ph has" role="img" aria-label="${esc(t.title || name)}" style="background-image:url('${esc(t.img)}')"></div><figcaption>${esc(t.title || "")}<span>${esc(t.note || "")}</span></figcaption></figure>`
+    ).join("") + "</div>"
   ).join("");
 
   // entrance animation
@@ -472,5 +508,8 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
   frame();
 }
 </script>
+<!-- The Primel game and solver on the Projects tab -->
+<script src="primel/engine.js"></script>
+<script src="primel/primel.js"></script>
 </body>
 </html>
