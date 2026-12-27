@@ -507,7 +507,7 @@ function start_primel() {
     if (guesses.length == 0 && first_entropies != null) {
       const second_prime = first_guess_data.second_prime[prime];
       const total = get_total_entropy(get_outcome_list(prime), prime_list.indexOf(second_prime));
-      html += `<p>Best second guess after ${typed}, whatever the colors: <b>${second_prime}</b>. The two together give ${show_bits(total)} bits on average.</p>`;
+      html += `<p>Best second guess after ${typed}, whatever the colors: <b>${second_prime}</b>. The two together give ${show_bits(total)} bits on average.${get_worst_second_text(prime)}</p>`;
     }
     if (prime != best && !(possible_primes.length == 2 && can_win)) {
       html += get_use_button(best, "Use " + prime_list[best]);
@@ -530,7 +530,7 @@ function start_primel() {
       let html = `<p class="pm-big">Best first guess: <b>${prime_list[best]}</b></p>`;
       html += `<p>It gives ${show_bits(entropy_list[best])} bits on average over all possible primes.</p>`;
       if (first_entropies != null) {
-        html += `<p>Best second guess after it, whatever the colors: <b>${first_guess_data.second_prime[best]}</b>.</p>`;
+        html += `<p>Best second guess after it, whatever the colors: <b>${first_guess_data.second_prime[best]}</b>.${get_worst_second_text(best)}</p>`;
       }
       html += `<p>Worst first guess: <b>${prime_list[worst]}</b>. It only gives ${show_bits(entropy_list[worst])} bits on average.</p>`;
       return html + get_use_button(best, "Use it");
@@ -555,6 +555,20 @@ function start_primel() {
       }
     }
     return html;
+  }
+
+  function get_worst_second_text(prime) {
+    // the worst second guess after a first guess, whatever the colors are
+    if (first_guess_data.worst_second_prime == undefined) {
+      return ""; // the browser still has an older data.js
+    }
+    const worst_second = first_guess_data.worst_second_prime[prime];
+    const total = get_total_entropy(get_outcome_list(prime), prime_list.indexOf(worst_second));
+    const added = total - first_entropies[prime];
+    if (added < 0.005) {
+      return ` The worst one is <b>${worst_second}</b>, you'd learn basically nothing from it.`;
+    }
+    return ` The worst one is <b>${worst_second}</b>, it only adds ${show_bits(added)} bits.`;
   }
 
   function get_pick(prime, text) {
