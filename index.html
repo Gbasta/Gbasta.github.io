@@ -90,17 +90,17 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 .tag{display:inline-block;font-size:.72rem;letter-spacing:.08rem;color:var(--muted);border:1px solid var(--soft);border-radius:99px;padding:.05rem .7rem;margin:0 .4rem .9rem 0}
 .shelf{margin:1.75rem 0 .75rem!important}
 [hidden]{display:none!important}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:1rem}
-.tile{margin:0}
-.ph{aspect-ratio:1/1;border-radius:4px;background:#16171b center/cover no-repeat;border:1px dashed var(--soft);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.72rem;letter-spacing:.12rem;text-transform:uppercase;text-align:center;padding:.5rem;transition:transform .3s var(--ease),border-color .3s}
-.ph.has{border:0}
-.tile:hover .ph{transform:scale(1.03);border-color:var(--accent)}
+/* origami photos: no cropping, and every row gets filled. --r is width/height of the photo */
+.gallery{display:flex;flex-wrap:wrap;gap:1rem}
+.tile{--r:1;margin:0;flex:calc(var(--r)) 1 calc(var(--r)*12.5rem);max-width:calc(var(--r)*27rem)}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:var(--r);border-radius:4px}
 .tile figcaption{margin-top:.5rem;font-size:.92rem;color:#fff}
 .tile figcaption span{display:block;color:var(--muted);font-size:.82rem}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.5rem}
 .btn{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 1.4rem;height:2.75rem;line-height:2.75rem;color:#fff;font-size:.75rem;font-weight:400;letter-spacing:.2rem;text-transform:uppercase}
 .btn:hover{background:rgba(255,255,255,.075);color:#fff;border-color:var(--line)}
 
+@media (max-width:480px){.tile{flex-basis:100%;max-width:none}}
 @media (max-width:736px){
   h1{font-size:1.6rem;letter-spacing:.3rem;padding-left:.3rem}
   .content{padding:0 1rem}.content .inner{padding:2.25rem 0}
@@ -324,15 +324,15 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
   <!-- ===================================================================
        INTERESTS TAB
        ===================================================================
-       The first line is the tidbit at the top.
+       The first two paragraphs are the text at the top.
        The origami photos are set in the ORIGAMI list in the script at the
        bottom of this file (search for "EDIT YOUR PHOTOS"). A section shows up
        once it has at least one photo.
        =================================================================== -->
   <article id="interests">
     <h2>Interests</h2>
-    <p>Origami, music and games.</p>
-    <p>I like Japanese music (Yorushika on repeat), soccer and board games (Command of Nature, 2v2).</p>
+    <p>For the past few years, I've been really into the geometric shapes you can make with origami. Below are a few pictures of some lamps I have made by leaving a hole out of the bottom of a few shapes. These use rose or arijigoku units and slight variations. The shapes are truncated icosahedrons or dodecahedrons, although I'm experimenting with other shapes.</p>
+    <p>Before making shapes, I started out with making many different models which are also below (mostly in a drawer).</p>
     <div id="origami"></div>
   </article>
 
@@ -343,10 +343,9 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
        =================================================================== -->
   <article id="contact">
     <h2>Contact</h2>
-    <p>The best way to reach me is email.</p>
-    <p style="color:#fff;font-size:1.1rem">gnb35@stat.rutgers.edu</p>
+    <p style="color:#fff;font-size:1.1rem">g.basta75@hotmail.com</p>
     <div class="btns">
-      <a class="btn" href="mailto:gnb35@stat.rutgers.edu">Email</a>
+      <a class="btn" href="mailto:g.basta75@hotmail.com">Email</a>
       <a class="btn" href="https://github.com/Gbasta" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/george-basta/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -371,13 +370,23 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 
   // Origami photos on the Interests tab, by section. One line per photo:
   //   {img:"images/lamp1.jpg", title:"Name of the model", note:"smaller grey line"},
+  // if a photo has no title, alt:"..." says what's in it (for people who can't see it).
+  // size:"width/height" keeps the page from jumping while photos load, but you can leave it out.
   // A section with no photos stays hidden.
   const ORIGAMI = {
     "Lamps": [
+      {img:"images/lamp-rainbow.jpg", size:"1536/2048", alt:"rainbow origami lamp"},
+      {img:"images/lamp-teal.jpg", size:"1536/2048", alt:"teal origami lamp"},
+      {img:"images/lamp-pink.jpg", size:"1542/2048", alt:"pink origami lamp"},
+      {img:"images/lamp-green.jpg", size:"2048/1542", alt:"green origami lamp"},
+      {img:"images/lamp-tan.jpg", size:"2048/1542", alt:"tan origami lamp"}
     ],
     "Action models": [
     ],
     "Other models": [
+      {img:"images/yoda.jpg", size:"2048/1536", title:"Yoda"},
+      {img:"images/chess-set.jpg", size:"1080/1080", title:"Chess set"},
+      {img:"images/drawer.jpg", size:"2048/1542", title:"Drawer full of models"}
     ]
   };
 
@@ -396,9 +405,12 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
   });
   document.getElementById("origami").innerHTML = Object.entries(ORIGAMI).filter(([, photos]) => photos.length).map(([name, photos]) =>
     `<h3 class="shelf">${esc(name)}</h3><div class="gallery">` + photos.map(t =>
-      `<figure class="tile"><div class="ph has" role="img" aria-label="${esc(t.title || name)}" style="background-image:url('${esc(t.img)}')"></div><figcaption>${esc(t.title || "")}<span>${esc(t.note || "")}</span></figcaption></figure>`
+      `<figure class="tile" style="--r:${esc(t.size || 1)}"><img src="${esc(t.img)}" alt="${esc(t.title || t.alt || name)}" loading="lazy"><figcaption>${esc(t.title || "")}<span>${esc(t.note || "")}</span></figcaption></figure>`
     ).join("") + "</div>"
   ).join("");
+  document.querySelectorAll("#origami img").forEach(img => img.addEventListener("load", () => {
+    img.parentNode.style.setProperty("--r", img.naturalWidth / img.naturalHeight); // the real shape, once we have it
+  }));
 
   // entrance animation
   window.setTimeout(() => body.classList.remove("preload"), 100);
