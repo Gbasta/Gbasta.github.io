@@ -87,7 +87,10 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
 .item{border-top:1px solid var(--soft);padding:1.25rem 0 .25rem}
 .meta{color:var(--accent)!important;font-size:.72rem;letter-spacing:.18rem;text-transform:uppercase;margin:0 0 .3rem!important}
 .item p{margin-bottom:.75rem}
-.tag{display:inline-block;font-size:.72rem;letter-spacing:.08rem;color:var(--muted);border:1px solid var(--soft);border-radius:99px;padding:.05rem .7rem;margin:0 .4rem .9rem 0}
+.rows{list-style:none;margin:0 0 1.5rem;padding:0;border-top:1px solid var(--soft)}
+.rows li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1rem;padding:.55rem 0;border-bottom:1px solid var(--soft)}
+.rows span{color:var(--muted);font-size:.9rem}
+.rows p{flex-basis:100%;margin:0;font-size:.95rem}
 .shelf{margin:1.75rem 0 .75rem!important}
 [hidden]{display:none!important}
 /* origami photos: no cropping, and every row gets filled. --r is width/height of the photo */
@@ -185,101 +188,38 @@ article h3{margin:0 0 .25rem;font-weight:600;font-size:1.05rem;letter-spacing:.0
   <!-- ===================================================================
        RESEARCH TAB
        ===================================================================
-       One "item" block per topic or question.
-       meta = small gold label (Right now, Open question, Interest ...)
-       h3   = title
-       p    = a few sentences
-       tag  = small rounded labels; add or remove <span class="tag">...</span>
+       Just one paragraph. Change the words between <p> and </p>.
        =================================================================== -->
   <article id="research">
     <h2>Research</h2>
-    <p>My main interest right now is adaptive experiments, and I would like to explore how they connect to differential privacy. I'm also interested in Bayesian inference and fairness in federated learning.</p>
-
-    <div class="item">
-      <p class="meta">Right now</p>
-      <h3>Adaptive experiments</h3>
-      <p>Design and analysis of experiments that change as data comes in. I'm looking at how to pick each run so we can tell which of a few models is closest to the truth.</p>
-      <span class="tag">Experimental design</span>
-    </div>
-
-    <div class="item">
-      <p class="meta">Open question</p>
-      <h3>If all the models are wrong, where do we end up?</h3>
-      <p>An adaptive experiment can help you tell which of a few models is the right one. But what if all of them are wrong? I want to know where the experiment converges to then.</p>
-      <span class="tag">Model discrimination</span><span class="tag">Wrong models</span>
-    </div>
-
-    <div class="item">
-      <p class="meta">Open question</p>
-      <h3>What information do we give up?</h3>
-      <p>In an adaptive experiment, every choice depends on the data so far, so the choices can give away something about it. I want to know how much, and this is where I'd like to bring in differential privacy.</p>
-      <span class="tag">Privacy</span><span class="tag">Experimental design</span>
-    </div>
-
-    <div class="item">
-      <p class="meta">Interest</p>
-      <h3>Exact Bayesian inference for the Permutation Swapping Algorithm</h3>
-      <p>Exact Bayesian inference for data released through the Permutation Swapping Algorithm, a disclosure-control method.</p>
-      <span class="tag">Privacy</span><span class="tag">Bayesian</span>
-    </div>
-
-    <div class="item">
-      <p class="meta">Interest</p>
-      <h3>Fair Global Federated Learning</h3>
-      <p>Global group fairness in federated learning using Wasserstein and KL divergence.</p>
-      <span class="tag">Federated learning</span><span class="tag">Fairness</span>
-    </div>
+    <p>I'm interested in adaptive experiments where all of the models are wrong and we want to know which one is the most "right". Another question I'm interested in is what information we give up, since every choice depends on the data so far. I'd like to explore how that connects to differential privacy.</p>
   </article>
 
   <!-- ===================================================================
        TEACHING TAB
        ===================================================================
-       One "item" block per course or role.
-       meta = level and when
-       h3   = course number and name, or the role
-       p    = where and who you worked with
-       Newest first is the usual order.
+       One <li> ... </li> line per class or role. To add one, copy a line and
+       change its text. The part in <span> is the small grey text on the right,
+       and <p> is the line below.
        =================================================================== -->
   <article id="teaching">
     <h2>Teaching</h2>
-    <p>Teaching assistant for graduate and undergraduate statistics courses in the Department of Statistics at Rutgers University.</p>
+    <p>I'm a teaching assistant in the Department of Statistics at Rutgers. I hold office hours, run review sessions and make review problem sets.</p>
+    <ul class="rows">
+      <li>Stat 565: Bayesian Analysis (graduate)</li>
+      <li>Stat 467: Applied Multivariate Analysis</li>
+      <li>Stat 211: Statistical Methods I</li>
+      <li>Stat 285: Introductory Statistics for Business</li>
+    </ul>
 
-    <div class="item">
-      <p class="meta">Undergraduate · Fall 2026</p>
-      <h3>Stat 211: Statistical Methods I</h3>
-      <p>Teaching assistant. I hold office hours, run review sessions and make review problem sets.</p>
-    </div>
-
-    <div class="item">
-      <p class="meta">Undergraduate · Fall 2026</p>
-      <h3>Stat 285: Introductory Statistics for Business</h3>
-      <p>Teaching assistant. Office hours, review sessions and review problem sets here too.</p>
-    </div>
-
-    <div class="item">
-      <p class="meta">Graduate · Spring 2026</p>
-      <h3>Stat 565: Bayesian Analysis</h3>
-      <p>Teaching assistant to Professor Ruobin Gong. I gave feedback on graduate-level problem sets.</p>
-    </div>
-
-    <div class="item">
-      <p class="meta">Undergraduate · Spring 2026</p>
-      <h3>Stat 467: Applied Multivariate Analysis</h3>
-      <p>Teaching assistant, Rutgers University.</p>
-    </div>
-
-    <!-- Earlier tutoring and teaching roles -->
-    <div class="item">
-      <p class="meta">May 2022 to January 2023</p>
-      <h3>Academic tutor, Rutgers Athletics</h3>
-      <p>Tutored student-athletes in statistics, math and economics, and led group study sessions.</p>
-    </div>
-
-    <div class="item">
-      <p class="meta">Summer 2022</p>
-      <h3>Math instructor, EOF Summer Institute</h3>
-      <p>Taught an accelerated pre-calculus program for incoming Educational Opportunity Fund students before their first semester at Rutgers, with one-on-one coaching.</p>
-    </div>
+    <h3 class="shelf">Other teaching</h3>
+    <p>These are part-time jobs that I worked that involved tutoring, teaching and leading study sessions.</p>
+    <ul class="rows">
+      <li>Academic tutor, Rutgers Athletics <span>May 2022 to January 2023</span>
+        <p>Statistics, math and economics for student athletes.</p></li>
+      <li>Math coach, EOF Summer Institute <span>June to July 2022</span>
+        <p>Accelerated pre-calculus, with one-on-one coaching.</p></li>
+    </ul>
   </article>
 
   <!-- ===================================================================
